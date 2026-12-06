@@ -2509,3 +2509,13 @@ a.changelog-by:hover {
     border: 0;
   }
 }
+
+/* ---------- GitHub star button ---------- */
+
+.star-count {
+  margin-inline-start: 6px;
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--halo-border-primary);
+  color: var(--halo-text-secondary);
+  font-variant-numeric: tabular-nums;
+}

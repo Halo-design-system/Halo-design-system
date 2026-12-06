@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { CompactButton, Drawer, NavItem, TopBar, Tooltip } from '@halo-ds/react';
+import { Button, CompactButton, Drawer, NavItem, TopBar, Tooltip } from '@halo-ds/react';
 import { GithubLogo, Moon, Sun } from '@phosphor-icons/react';
 import { Link, links, useRoute } from './router';
 
@@ -39,6 +39,37 @@ function useTheme() {
   return [theme, setTheme] as const;
 }
 
+/** The repository's star count from GitHub, kept for an hour so repeat visits don't ask again. */
+function useStars() {
+  const [stars, setStars] = useState<number | null>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('halo-site-stars') ?? 'null');
+      if (saved && Date.now() - saved.at < 3_600_000) return saved.count;
+    } catch {
+      // Nothing saved; ask GitHub below
+    }
+    return null;
+  });
+  useEffect(() => {
+    if (stars !== null) return;
+    fetch('https://api.github.com/repos/Halo-design-system/Halo-design-system')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((repo) => {
+        if (typeof repo?.stargazers_count !== 'number') return;
+        setStars(repo.stargazers_count);
+        try {
+          localStorage.setItem('halo-site-stars', JSON.stringify({ count: repo.stargazers_count, at: Date.now() }));
+        } catch {
+          // Not saved; it is asked for again next visit
+        }
+      })
+      .catch(() => {});
+  }, [stars]);
+  return stars;
+}
+
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+
 const pages = [
   { to: '/components', label: 'Components' },
   { to: '/examples', label: 'Examples' },
@@ -50,6 +81,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const { path, go } = useRoute();
   const [theme, setTheme] = useTheme();
   const [menu, setMenu] = useState(false);
+  const stars = useStars();
   // Marks the page as scrolled, so the top bar can turn to glass
   useEffect(() => {
     const root = document.documentElement;
@@ -62,11 +94,16 @@ export function Layout({ children }: { children: ReactNode }) {
 
   const actions = (
     <>
-      <Tooltip content="GitHub">
-        <CompactButton variant="ghost" aria-label="GitHub" onClick={() => window.open(links.github, '_blank', 'noopener')}>
-          <GithubLogo />
-        </CompactButton>
-      </Tooltip>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="star-button"
+        iconLeft={<GithubLogo />}
+        aria-label={stars ? `Star on GitHub, ${stars} stars` : 'Star on GitHub'}
+        onClick={() => window.open(links.github, '_blank', 'noopener')}
+      >
+        Star{stars ? <span className="star-count">{compact.format(stars)}</span> : null}
+      </Button>
       <Tooltip content={theme === 'dark' ? 'Light mode' : 'Dark mode'}>
         <CompactButton variant="ghost" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
           {theme === 'dark' ? <Sun /> : <Moon />}
