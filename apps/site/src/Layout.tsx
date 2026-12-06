@@ -95,7 +95,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const actions = (
     <>
       <Button
-        variant="ghost"
+        variant="secondary"
         size="sm"
         className="star-button"
         iconLeft={<GithubLogo />}
