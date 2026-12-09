@@ -8,6 +8,10 @@ Each entry starts with its type: `[New]`, `[Update]`, `[Bug fix]` or `[Deprecate
 
 ## Unreleased
 
+- [Update] `halo-ds theme` sets the Premium button's gradient from your brand colour: the brand in the middle, its hue turned a little each way at the ends (`--halo-button-premium-start`, `-middle`, `-end`).
+- [Bug fix] `halo-ds theme` sets `--halo-text-on-brand` and `--halo-icon-on-brand`. Labels on brand fills stay white while white reads at 3:1 or more, and turn to a deep shade of the brand when it doesn't. Hover gets lighter instead of darker when the label is dark. The command and the theme file say which it chose and why.
+- [Bug fix] The Theming guide's hand-written brand snippet listed 10 variables and missed outline badges, illustrations and brand contrast surfaces. It now shows exactly what `halo-ds theme` writes, light and dark, made by the same code.
+
 ## 1.0.0
 
 The first stable release, launched with the website at halodesignsystem.dev and the Figma file on the Figma Community.

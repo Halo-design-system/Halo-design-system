@@ -100,8 +100,10 @@ function writeTheme(p: Project, brand: string) {
   if (addImport(p.entryFile, './halo-theme.css') === 'added') done(`Imported it in ${bold(rel(p, p.entryFile))}`);
 
   if (!brand) return;
-  const { buttonTextContrast } = brandVariables(parseHex(brand)!);
-  if (buttonTextContrast < 3) note(`White text is hard to read on ${toHex(parseHex(brand)!)} (${buttonTextContrast.toFixed(1)}:1). Button labels may need a deeper shade.`);
+  // Says which label colour it chose for buttons and other brand fills, and why
+  const { label } = brandVariables(parseHex(brand)!);
+  if (label.white) done(label.note);
+  else note(label.note);
 }
 
 function theme(colour: string | undefined, cwd: string, print: boolean) {

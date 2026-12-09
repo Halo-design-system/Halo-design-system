@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { CodeBlock } from '../CodeBlock';
 import { Changelog } from './Changelog';
 import { Link, links, useRoute } from '../router';
+import { brandBlocks, parseHex } from '../../../../packages/cli/src/colour';
 
 // ---------- Shared bits ----------
 
@@ -309,27 +310,17 @@ function Cli() {
   );
 }
 
-const brandCss = `/* In any CSS file of yours. Your values always win over Halo's. */
+// Made by the same code as `halo-ds theme`, so this is always exactly what the command writes
+const example = brandBlocks(parseHex('#2F6BFF')!);
+const brandCss = `/* In any CSS file of yours. Your values always win over Halo's.
+   ${example.note} */
 :root,
 [data-theme='light'] {
-  --halo-button-primary: #2f6bff;           /* primary buttons */
-  --halo-button-primary-hover: #1f5fe0;
-  --halo-button-primary-pressed: #1f5fe0;
-  --halo-fill-brand: #2f6bff;               /* checkboxes, switches, sliders, progress */
-  --halo-fill-brand-hover: #1f5fe0;
-  --halo-surface-brand: #eaf1ff;            /* soft brand backgrounds */
-  --halo-surface-brand-secondary: #c9daff;  /* tinted areas, brand badges */
-  --halo-text-brand: #1a4cc2;               /* brand text */
-  --halo-text-link: #2f6bff;                /* link buttons */
-  --halo-border-focus: #c9daff;             /* focus rings */
+${example.light()}
 }
 
 [data-theme='dark'] {
-  --halo-surface-brand: #10275c;
-  --halo-surface-brand-secondary: #183a85;
-  --halo-text-brand: #a9c4ff;
-  --halo-text-link: #a9c4ff;
-  --halo-border-focus: #183a85;
+${example.dark()}
 }`;
 
 const toggle = `const html = document.documentElement;
@@ -352,6 +343,9 @@ function Theming() {
           Or set the brand variables by hand in any CSS file. Halo keeps its defaults in a CSS layer, so yours win whatever order the files load in. Buttons and filled controls like checkboxes have their own variables, so you can change one without the other.
         </p>
         <CodeBlock code={brandCss} />
+        <p>
+          Exactly what the command writes for <code>#2F6BFF</code>, including illustrations, outline badges and the Premium gradient. <code>--halo-text-on-brand</code> and <code>--halo-icon-on-brand</code> colour labels and icons on brand fills: white where it reads, a deep shade of the brand where it doesn&apos;t.
+        </p>
       </Section>
       <Section id="modes" title="Light and dark mode">
         <p>Every component works in both. Choose with the <code>data-theme</code> attribute on the html element:</p>
