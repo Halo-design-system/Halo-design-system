@@ -49,7 +49,8 @@ export const RULES = `# Using Halo
 - Every text field gets a placeholder with an example answer, like "John" or "johndoe@example.com". The label still asks the question; the placeholder never replaces it. PasswordInput shows dots by itself.
 - Purple is for the main action only. Keep charts, stats and decorative tiles neutral.
 - No drop shadows on panels, cards, dialogs or drawers; Halo uses borders and an Overlay instead.
-- With a router (Next.js, React Router, Remix), pass its link as \`render\` to NavItem, LinkButton, Card, BreadcrumbItem and ListItem: \`render={<Link href="/settings" />}\`. Don't write a wrapper that intercepts clicks.
+- With a router (Next.js, React Router, Remix), pass its link as \`render\` to NavItem, LinkButton, Card, BreadcrumbItem, ListItem and Menu items: \`render={<Link href="/settings" />}\`. Don't write a wrapper that intercepts clicks.
+- Menu items that go somewhere take \`href\` (and \`target: '_blank'\` for other sites), never \`window.open\` in \`onSelect\`, so middle-click and "Copy link address" work.
 - To restyle a part inside a component, use its \`classNames\` and \`styles\` props, or target \`[data-halo="..."] [data-part="..."]\` in CSS.
 - The examples use Phosphor icons (\`@phosphor-icons/react\`); any React icon works.
 

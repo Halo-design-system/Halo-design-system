@@ -35,6 +35,8 @@
   cursor: pointer;
   outline: none;
   user-select: none;
+  /* Link items look like every other item */
+  text-decoration: none;
 }
 .item:hover,
 .item:focus-visible,

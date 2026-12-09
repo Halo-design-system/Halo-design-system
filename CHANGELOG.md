@@ -8,6 +8,8 @@ Each entry starts with its type: `[New]`, `[Update]`, `[Bug fix]` or `[Deprecate
 
 ## Unreleased
 
+- [New] **Menu:** items take `href` and `target`, and render as real links, so middle-click, Ctrl-click and "Copy link address" work. `target: '_blank'` adds `rel="noopener noreferrer"`. Items also take your router's link as `render`, like `NavItem`. Enter and Space both choose a link item, `onSelect` still runs, and disabled items stay non-links. The AI rules now say to use `href` instead of `window.open`.
+
 ## 1.1.0
 
 - [New] **Router links:** `NavItem`, `LinkButton`, `Card`, `BreadcrumbItem` and `ListItem` take your router's link as `render`, so apps on Next.js, React Router or Remix move between pages without a full reload: `render={<Link href="/settings" />}`. The link gets the component's classes, `aria-current`, content, ref and handlers, and a collapsed Sidebar still shows its tooltip. A function form, `render={(props) => <Link {...props} />}`, gives full control. Disabled items stay non-links. The AI rules (MCP, AGENTS.md and the build-ui skill) now say to use it.

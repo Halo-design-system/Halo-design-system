@@ -165,7 +165,7 @@ function Installation() {
 
       <Section id="router" title="Router links">
         <p>
-          <code>NavItem</code>, <code>LinkButton</code>, <code>Card</code>, <code>BreadcrumbItem</code> and <code>ListItem</code> take your router&apos;s link as <code>render</code>, so they move between pages without a reload. The link keeps Halo&apos;s styles, <code>aria-current</code> and the collapsed sidebar&apos;s tooltip.
+          <code>NavItem</code>, <code>LinkButton</code>, <code>Card</code>, <code>BreadcrumbItem</code>, <code>ListItem</code> and <code>Menu</code> items take your router&apos;s link as <code>render</code>, so they move between pages without a reload. The link keeps Halo&apos;s styles, <code>aria-current</code> and the collapsed sidebar&apos;s tooltip.
         </p>
         <CodeBlock code={routerLinks} />
       </Section>
@@ -187,7 +187,16 @@ import Link from 'next/link';
 
 // React Router
 import { Link } from 'react-router';
-<LinkButton render={<Link to="/projects" />}>View all</LinkButton>`;
+<LinkButton render={<Link to="/projects" />}>View all</LinkButton>
+
+// Menu items: a router link, or href for other sites
+<Menu
+  trigger={<Button>Help</Button>}
+  items={[
+    { label: 'Settings', render: <Link to="/settings" /> },
+    { label: 'Documentation', href: 'https://example.com/docs', target: '_blank' },
+  ]}
+/>`;
 
 const initOutput = `Halo · Vite app, using npm
 

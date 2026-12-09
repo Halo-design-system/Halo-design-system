@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { Fragment, useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
 import { Portal, useDismiss, useFloating } from '../../internal/floating';
 import type { Align, Side } from '../../internal/floating';
@@ -7,6 +7,8 @@ import { cloneTrigger } from '../../internal/trigger';
 import { useControllable } from '../../internal/useControllable';
 import { parts } from '../../internal/parts';
 import type { PartsProps } from '../../internal/parts';
+import { renderLink } from '../../internal/renderLink';
+import type { RenderLink } from '../../internal/renderLink';
 import styles from './Menu.module.css';
 
 export interface MenuAction {
@@ -22,6 +24,16 @@ export interface MenuAction {
   selected?: boolean;
   disabled?: boolean;
   onSelect?: () => void;
+  /**
+   * Makes the item a real link, so middle-click, Ctrl-click and "Copy link address" work.
+   * `onSelect` still runs when it's chosen.
+   */
+  href?: string;
+  /** Where the link opens, like `_blank` for a new tab. `rel="noopener noreferrer"` is added for `_blank`. */
+  target?: string;
+  rel?: string;
+  /** Your router's link, in place of the plain `<a>`: `render={<Link href="/settings" />}`. Ignored while disabled. */
+  render?: RenderLink;
 }
 export interface MenuSeparator {
   type: 'separator';
@@ -58,7 +70,7 @@ export function Menu({ trigger, items, side = 'bottom', align = 'start', open, d
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
   const anchor = useRef<HTMLElement | null>(null);
   const { floating, style } = useFloating(anchor, isOpen, { side, align });
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const close = (refocus = true) => {
     setOpen(false);
     if (refocus) anchor.current?.focus();
@@ -93,17 +105,56 @@ export function Menu({ trigger, items, side = 'bottom', align = 'start', open, d
             {items.map((entry, i) => {
               if (entry.type === 'separator') return <div key={i} role="separator" {...part('separator', styles.separator)} />;
               if (entry.type === 'label') return <div key={i} {...part('groupLabel', styles.groupLabel)}>{entry.label}</div>;
+              const content = (
+                <>
+                  {entry.icon && <span {...part('icon', styles.icon)} aria-hidden="true">{entry.icon}</span>}
+                  <span {...part('label', styles.itemLabel)}>{entry.label}</span>
+                  {entry.shortcut && <span {...part('shortcut', styles.shortcut)}>{entry.shortcut}</span>}
+                  {entry.selected && <Icon name="Check" {...part('check', styles.check)} />}
+                </>
+              );
+              const common = {
+                role: entry.selected !== undefined ? 'menuitemradio' : 'menuitem',
+                'aria-checked': entry.selected,
+                'aria-disabled': entry.disabled || undefined,
+                tabIndex: -1,
+                ...part('item', [styles.item, entry.destructive && styles.destructive, entry.selected && styles.selected]),
+              };
+              const setRef = (el: HTMLElement | null) => {
+                itemRefs.current[i] = el;
+              };
+              const isLink = !entry.disabled && (entry.href !== undefined || entry.render !== undefined);
+
+              if (isLink) {
+                // A real link: the browser follows it, so middle-click, Ctrl-click and the link's context menu all work.
+                // The menu closes after the click has done its work, never before.
+                const linkProps = {
+                  ...common,
+                  ...(entry.href !== undefined && { href: entry.href }),
+                  ...(entry.target !== undefined && { target: entry.target }),
+                  rel: entry.rel ?? (entry.target === '_blank' ? 'noopener noreferrer' : undefined),
+                  ref: setRef as (el: HTMLAnchorElement | null) => void,
+                  onClick: () => {
+                    entry.onSelect?.();
+                    setTimeout(() => close());
+                  },
+                  // Enter follows a link by itself; Space doesn't, so it clicks the link like a menu item should
+                  onKeyDown: (e: KeyboardEvent<HTMLAnchorElement>) => {
+                    if (e.key === ' ') {
+                      e.preventDefault();
+                      e.currentTarget.click();
+                    }
+                  },
+                  children: content,
+                };
+                return <Fragment key={i}>{entry.render ? renderLink(entry.render, linkProps) : <a {...linkProps} />}</Fragment>;
+              }
+
               return (
                 <div
                   key={i}
-                  ref={(el) => {
-                    itemRefs.current[i] = el;
-                  }}
-                  role={entry.selected !== undefined ? 'menuitemradio' : 'menuitem'}
-                  aria-checked={entry.selected}
-                  aria-disabled={entry.disabled || undefined}
-                  tabIndex={-1}
-                  {...part('item', [styles.item, entry.destructive && styles.destructive, entry.selected && styles.selected])}
+                  ref={setRef}
+                  {...common}
                   onClick={() => {
                     if (entry.disabled) return;
                     entry.onSelect?.();
@@ -117,10 +168,7 @@ export function Menu({ trigger, items, side = 'bottom', align = 'start', open, d
                     }
                   }}
                 >
-                  {entry.icon && <span {...part('icon', styles.icon)} aria-hidden="true">{entry.icon}</span>}
-                  <span {...part('label', styles.itemLabel)}>{entry.label}</span>
-                  {entry.shortcut && <span {...part('shortcut', styles.shortcut)}>{entry.shortcut}</span>}
-                  {entry.selected && <Icon name="Check" {...part('check', styles.check)} />}
+                  {content}
                 </div>
               );
             })}
