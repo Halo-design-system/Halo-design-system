@@ -33,10 +33,10 @@ import {
   VerificationCode,
   useToast,
 } from '@halo-ds/react';
-import { ArrowRight, Code, FigmaLogo, Plugs } from '@phosphor-icons/react';
+import { ArrowRight, Code, FigmaLogo, GithubLogo, Plugs } from '@phosphor-icons/react';
 import { brandVariables, contrast, parseHex } from '../../../../packages/cli/src/colour';
 import { CodeBlock } from '../CodeBlock';
-import { links, useRoute } from '../router';
+import { Link, links, useRoute } from '../router';
 import { AiSection, AppsSection, ChartsSection, CommandSection, ComponentsSection, FaqSection, OpenSourceSection } from './HomeSections';
 
 /* ---------- The headline: the end of the sentence melts from one phrase into the next ---------- */
@@ -492,14 +492,21 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <a className="hero-ph" href={links.productHunt} target="_blank" rel="noopener noreferrer">
-          <img
-            alt="Halo Design System - Open-source design system for designers, devs and AI | Product Hunt"
-            width="250"
-            height="54"
-            src={`https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1346676&theme=${theme}`}
-          />
-        </a>
+        <div className="hero-pills">
+          <a className="hero-pill" href={links.productHunt} target="_blank" rel="noopener noreferrer">
+            {/* The Product Hunt mark in its own colours */}
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#FF6154" />
+              <path d="M13.6 12h-3.4V8.4h3.4a1.8 1.8 0 0 1 0 3.6Zm0-6H7.8v12h2.4v-3.6h3.4a4.2 4.2 0 0 0 0-8.4Z" fill="#fff" />
+            </svg>
+            <span>Live on Product Hunt</span>
+            <ArrowRight aria-hidden="true" />
+          </a>
+          <Link className="hero-pill" to="/docs/changelog">
+            <span>Version 1.0</span>
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
         <h1>
           React design system for <span className="sr-only">{endings.join(', ')}</span>
           <GooMorph words={endings} />
@@ -507,12 +514,16 @@ export function Home() {
         <p className="lede">
           React components and a matching Figma library, with an MCP server so your AI tools use them correctly.
         </p>
+        {/* Everything to get going in one row: start, the code, the Figma file and the install command */}
         <div className="hero-actions">
           <Button size="lg" iconRight={<ArrowRight />} onClick={() => go('/docs/installation')}>Start for free</Button>
-          <Button size="lg" variant="secondary" onClick={() => go('/components')}>Browse components</Button>
-        </div>
-        <div className="hero-install">
-          <CodeBlock code="npm install @halo-ds/react" label="Copy install command" compact />
+          <Button size="lg" variant="secondary" iconLeft={<GithubLogo />} onClick={() => window.open(links.github, '_blank', 'noopener')}>
+            GitHub
+          </Button>
+          <Button size="lg" variant="secondary" iconLeft={<FigmaLogo />} onClick={() => go('/figma')}>Figma file</Button>
+          <div className="hero-install">
+            <CodeBlock code="npm install @halo-ds/react" label="Copy install command" compact />
+          </div>
         </div>
       </section>
 

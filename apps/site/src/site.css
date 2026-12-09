@@ -282,13 +282,47 @@ main {
   letter-spacing: -0.03em;
 }
 
-.hero-ph {
-  display: inline-flex;
-  border-radius: 10px;
+/* Small pills above the headline: the Product Hunt launch and the current version */
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
-.hero-ph img {
-  display: block;
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--halo-border-secondary);
+  background: var(--halo-surface-primary);
+  color: var(--halo-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.hero-pill:hover {
+  color: var(--halo-text-primary);
+  border-color: var(--halo-border-strong);
+}
+
+.hero-pill:focus-visible {
+  outline: 2px solid var(--halo-border-focus);
+  outline-offset: 2px;
+}
+
+.hero-pill > svg:last-child {
+  font-size: 14px;
+  transition: transform 150ms ease;
+}
+
+.hero-pill:hover > svg:last-child {
+  transform: translateX(2px);
 }
 
 .hero .lede {
@@ -303,10 +337,30 @@ main {
   margin-top: 8px;
 }
 
+/* The install command sits in the button row, as tall as the large buttons */
 .hero-install {
-  width: 100%;
-  max-width: 460px;
+  width: 300px;
+  max-width: 100%;
   text-align: left;
+}
+
+/* On phones: Start for free on its own line, GitHub and Figma side by side, then the install command */
+@media (max-width: 600px) {
+  .hero .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .hero .hero-actions > button {
+    width: 100%;
+  }
+
+  .hero .hero-actions > button:first-child,
+  .hero-install {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
 }
 
 .try-head {
