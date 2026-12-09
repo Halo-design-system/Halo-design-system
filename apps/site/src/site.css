@@ -525,9 +525,10 @@ main {
   margin: -96px auto 0;
   padding: 10px 12px 10px 20px;
   border-radius: 999px;
-  border: 1px solid var(--halo-border-secondary);
-  background: color-mix(in srgb, var(--halo-surface-primary) 92%, transparent);
-  backdrop-filter: blur(12px);
+  /* Frosted glass with no outline: the cards behind show through, softly blurred */
+  background: color-mix(in srgb, var(--halo-surface-minimal) 65%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
 }
 
 .brand-dock-label {
