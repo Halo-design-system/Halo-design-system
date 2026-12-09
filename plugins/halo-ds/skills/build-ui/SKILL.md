@@ -41,6 +41,7 @@ Read the ones the task needs:
 - In forms, use the Field versions (`InputField`, `SelectField`, ...) inside `Form`.
 - Every text field gets a placeholder with an example answer (`John`, `johndoe@example.com`). It never replaces the label. `PasswordInput` shows dots by itself.
 - No drop shadows on cards, panels, dialogs or drawers. Halo uses borders, and its Overlay behind dialogs.
+- With a router (Next.js, React Router, Remix), pass its link as `render` to `NavItem`, `LinkButton`, `Card`, `BreadcrumbItem` and `ListItem`: `render={<Link href="/settings" />}`. Don't write a wrapper that intercepts clicks.
 
 ## Quick decisions
 

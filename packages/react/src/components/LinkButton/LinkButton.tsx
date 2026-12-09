@@ -2,6 +2,8 @@ import { forwardRef } from 'react';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { parts } from '../../internal/parts';
 import type { PartsProps } from '../../internal/parts';
+import { renderLink } from '../../internal/renderLink';
+import type { RenderLink } from '../../internal/renderLink';
 import styles from './LinkButton.module.css';
 
 export type LinkButtonVariant = 'primary' | 'destructive';
@@ -24,14 +26,22 @@ interface LinkButtonBaseProps extends PartsProps<LinkButtonPart> {
   disabled?: boolean;
 }
 
-type AsLink = LinkButtonBaseProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkButtonBaseProps> & { href: string };
-type AsButton = LinkButtonBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof LinkButtonBaseProps> & { href?: undefined };
+type AnchorProps = LinkButtonBaseProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkButtonBaseProps>;
+type AsLink = AnchorProps & { href: string; render?: RenderLink };
+type AsRendered = AnchorProps & {
+  /**
+   * Your router's link, in place of the plain `<a>`: `render={<Link href="/settings" />}`.
+   * It gets the link's classes, content and ref. While disabled, a plain link with no destination shows instead.
+   */
+  render: RenderLink;
+};
+type AsButton = LinkButtonBaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof LinkButtonBaseProps> & { href?: undefined; render?: undefined };
 
-/** With `href` it renders a real link (it goes somewhere); without, a button (it runs an action). */
-export type LinkButtonProps = AsLink | AsButton;
+/** With `href` or `render` it renders a real link (it goes somewhere); without, a button (it runs an action). */
+export type LinkButtonProps = AsLink | AsRendered | AsButton;
 
 export const LinkButton = forwardRef<HTMLAnchorElement | HTMLButtonElement, LinkButtonProps>(function LinkButton(props, ref) {
-  const { variant = 'primary', size = 'md', iconLeft, iconRight, children, disabled = false, className, classNames, styles: partStyles, style, ...rest } = props;
+  const { variant = 'primary', size = 'md', iconLeft, iconRight, children, disabled = false, className, classNames, styles: partStyles, style, render, ...rest } = props;
   const part = parts<LinkButtonPart>('link-button', { classNames, styles: partStyles });
   const root = part('root', [styles.link, styles[variant], styles[size], className], style);
   const content = (
@@ -42,7 +52,11 @@ export const LinkButton = forwardRef<HTMLAnchorElement | HTMLButtonElement, Link
     </>
   );
 
-  if (rest.href !== undefined) {
+  if (render && !disabled) {
+    return renderLink(render, { ...(rest as AnchorHTMLAttributes<HTMLAnchorElement>), ...root, ref: ref as Ref<HTMLAnchorElement>, children: content });
+  }
+
+  if (render || rest.href !== undefined) {
     const { href, ...anchorProps } = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
     // A disabled link has no href, so it can't be followed or focused.
     return (

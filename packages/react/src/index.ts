@@ -179,3 +179,6 @@ export type { ToastPart, ToastRegionPart } from './components/Toast';
 export type { TooltipPart } from './components/Tooltip';
 export type { TourPart } from './components/Tour';
 export type { TreePart, TreeSelectPart } from './components/Tree';
+
+// The element a link renders as, for a router's own link: NavItem, LinkButton, Card, BreadcrumbItem and ListItem take it as `render`.
+export type { RenderLink, RenderLinkProps } from './internal/renderLink';

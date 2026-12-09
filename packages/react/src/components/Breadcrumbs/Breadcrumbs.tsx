@@ -4,6 +4,8 @@ import { CompactButton } from '../CompactButton';
 import { CARET_RIGHT, DOTS_THREE } from './icons';
 import { parts } from '../../internal/parts';
 import type { PartsProps } from '../../internal/parts';
+import { renderLink } from '../../internal/renderLink';
+import type { RenderLink } from '../../internal/renderLink';
 import styles from './Breadcrumbs.module.css';
 
 export type BreadcrumbsSize = 'sm' | 'md';
@@ -16,6 +18,11 @@ export interface BreadcrumbItemProps extends AnchorHTMLAttributes<HTMLAnchorElem
   icon?: ReactNode;
   /** The name of the page. Figma: Label. */
   children: ReactNode;
+  /**
+   * Your router's link, in place of the plain `<a>`: `render={<Link href="/projects" />}`.
+   * It gets the crumb's classes and content. The last item, the current page, is never a link.
+   */
+  render?: RenderLink;
 }
 
 /** Parts you can style with `classNames` and `styles`. */
@@ -71,7 +78,7 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
   }, [expanded]);
 
   const renderItem = (item: ReactElement<BreadcrumbItemProps>, index: number) => {
-    const { href, icon, children: label, className: itemClass, ...linkProps } = item.props;
+    const { href, icon, render, children: label, className: itemClass, ...linkProps } = item.props;
     const current = index === items.length - 1;
     const content = (
       <>
@@ -83,6 +90,14 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
       <li key={item.key ?? index} {...part('item', styles.item)}>
         {current ? (
           <span {...part('current', [styles.current, itemClass])} aria-current="page">{content}</span>
+        ) : render ? (
+          renderLink(render, {
+            ...linkProps,
+            ...(href !== undefined && { href }),
+            ...part('link', [styles.link, itemClass], linkProps.style),
+            ref: expanded && index === 1 ? firstRevealed : undefined,
+            children: content,
+          })
         ) : (
           <a
             ref={expanded && index === 1 ? firstRevealed : undefined}

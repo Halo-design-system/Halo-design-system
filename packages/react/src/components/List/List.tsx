@@ -3,6 +3,8 @@ import type { HTMLAttributes, MouseEventHandler, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { parts } from '../../internal/parts';
 import type { PartsProps } from '../../internal/parts';
+import { renderLink } from '../../internal/renderLink';
+import type { RenderLink } from '../../internal/renderLink';
 import styles from './List.module.css';
 
 const SizeCtx = createContext<'md' | 'sm'>('md');
@@ -60,6 +62,11 @@ export interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'titl
   trailingIcon?: ReactNode;
   /** Makes the row a link. */
   href?: string;
+  /**
+   * Your router's link, making the row a link: `render={<Link href="/files/1" />}`.
+   * It gets the row's classes, aria-current and content. Ignored while disabled.
+   */
+  render?: RenderLink;
   /** Makes the row a button. */
   onClick?: MouseEventHandler<HTMLElement>;
   /** Purple background for the chosen row. Figma: State=Selected. */
@@ -71,7 +78,7 @@ export interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'titl
 
 /** One row of a List. Pass `href` or `onClick` to make the whole row clickable. */
 export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
-  { title, description, icon, leading, trailing, trailingIcon, href, onClick, selected, disabled, inset: insetProp, className, classNames, styles: partStyles, ...rest },
+  { title, description, icon, leading, trailing, trailingIcon, href, onClick, render, selected, disabled, inset: insetProp, className, classNames, styles: partStyles, ...rest },
   ref,
 ) {
   const part = parts<ListItemPart>('list-item', { classNames, styles: partStyles });
@@ -93,7 +100,15 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListIt
   const rowClass = cx(styles.row, styles[size], inset && styles.inset, selected && styles.selected, disabled && styles.disabled);
   return (
     <li ref={ref} {...rest} {...part('root', [styles.item, className], rest.style)}>
-      {href && !disabled ? (
+      {render && !disabled ? (
+        renderLink(render, {
+          ...(href !== undefined && { href }),
+          ...part('row', [rowClass, styles.interactive]),
+          'aria-current': selected ? 'page' : undefined,
+          onClick: onClick as MouseEventHandler<HTMLAnchorElement> | undefined,
+          children: inner,
+        })
+      ) : href && !disabled ? (
         <a href={href} {...part('row', [rowClass, styles.interactive])} aria-current={selected ? 'page' : undefined} onClick={onClick}>
           {inner}
         </a>

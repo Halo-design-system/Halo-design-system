@@ -163,6 +163,13 @@ function Installation() {
         ))}
       </Tabs>
 
+      <Section id="router" title="Router links">
+        <p>
+          <code>NavItem</code>, <code>LinkButton</code>, <code>Card</code>, <code>BreadcrumbItem</code> and <code>ListItem</code> take your router&apos;s link as <code>render</code>, so they move between pages without a reload. The link keeps Halo&apos;s styles, <code>aria-current</code> and the collapsed sidebar&apos;s tooltip.
+        </p>
+        <CodeBlock code={routerLinks} />
+      </Section>
+
       <Alert
         className="docs-note"
         type="information"
@@ -173,6 +180,14 @@ function Installation() {
     </>
   );
 }
+
+const routerLinks = `// Next.js
+import Link from 'next/link';
+<NavItem render={<Link href="/settings" />} icon={<Gear />} selected>Settings</NavItem>
+
+// React Router
+import { Link } from 'react-router';
+<LinkButton render={<Link to="/projects" />}>View all</LinkButton>`;
 
 const initOutput = `Halo · Vite app, using npm
 

@@ -1,7 +1,9 @@
 import { forwardRef } from 'react';
-import type { HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode, Ref } from 'react';
+import type { AnchorHTMLAttributes, HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode, Ref } from 'react';
 import { parts } from '../../internal/parts';
 import type { PartsProps } from '../../internal/parts';
+import { renderLink } from '../../internal/renderLink';
+import type { RenderLink } from '../../internal/renderLink';
 import styles from './Card.module.css';
 
 /** Parts you can style with `classNames` and `styles`. */
@@ -12,6 +14,11 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'onClick'>,
   media?: ReactNode;
   /** Makes the whole card one link. Don't put other links or buttons inside. */
   href?: string;
+  /**
+   * Your router's link, making the whole card one link: `render={<Link href="/projects/1" />}`.
+   * It gets the card's classes, content and ref.
+   */
+  render?: RenderLink;
   /** Makes the whole card one button. Don't put other links or buttons inside. */
   onClick?: (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => void;
   /** Everything below the media. Figma: Content slot. */
@@ -20,10 +27,10 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'onClick'>,
 
 /** A container for an image and content about one thing, like a file, a project or an article. */
 export const Card = forwardRef<HTMLElement, CardProps>(function Card(
-  { media, href, onClick, className, style, classNames, styles: partStyles, children, ...rest },
+  { media, href, onClick, render, className, style, classNames, styles: partStyles, children, ...rest },
   ref,
 ) {
-  const clickable = Boolean(href || onClick);
+  const clickable = Boolean(href || onClick || render);
   const part = parts<CardPart>('card', { classNames, styles: partStyles });
   const root = part('root', [styles.card, clickable && styles.clickable, className], style);
   const inner = (
@@ -32,6 +39,17 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
       <div {...part('content', styles.content)}>{children}</div>
     </>
   );
+
+  if (render) {
+    return renderLink(render, {
+      ...(rest as AnchorHTMLAttributes<HTMLAnchorElement>),
+      ...(href !== undefined && { href }),
+      onClick: onClick as AnchorHTMLAttributes<HTMLAnchorElement>['onClick'],
+      ...root,
+      ref: ref as Ref<HTMLAnchorElement>,
+      children: inner,
+    });
+  }
 
   if (href) {
     return (
