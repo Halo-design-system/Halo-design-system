@@ -183,8 +183,17 @@ function BrandDock({ value, onChange }: { value: string; onChange: (hex: string)
   const custom = !presets.some((p) => p.hex === value);
   const dock = useRef<HTMLDivElement>(null);
   useLiquidGlass(dock);
+  // The dock only comes in once the component wall is on screen; on phones the wall starts below the fold
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const wall = dock.current?.parentElement?.querySelector('.wall');
+    if (!wall) return;
+    const observer = new IntersectionObserver(([entry]) => setShown(entry.isIntersecting), { rootMargin: '0px 0px -160px 0px' });
+    observer.observe(wall);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div className="brand-dock" ref={dock}>
+    <div className="brand-dock" ref={dock} data-shown={shown} inert={!shown || undefined}>
       <span className="brand-dock-label">Try your brand colour</span>
       <div className="swatches" role="radiogroup" aria-label="Brand colour">
         {presets.map((p) => (

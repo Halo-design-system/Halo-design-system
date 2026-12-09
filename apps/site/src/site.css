@@ -586,6 +586,13 @@ main {
   }
 }
 
+/* Out of sight until the component wall is on screen */
+.brand-dock[data-shown='false'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+}
+
 .brand-dock-label {
   color: var(--halo-text-secondary);
   font-size: 14px;
@@ -642,8 +649,18 @@ main {
     animation-delay: calc(300ms + var(--i, 0) * 70ms);
   }
 
+  /* Rises in when the wall comes on screen, and drops away when it leaves */
   .brand-dock {
-    animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 900ms both;
+    transition:
+      opacity 400ms ease,
+      transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 0s;
+  }
+  .brand-dock[data-shown='false'] {
+    transition:
+      opacity 250ms ease,
+      transform 250ms ease,
+      visibility 0s linear 250ms;
   }
 
   /* The wall drifts slowly, columns taking turns up and down, all the time */
