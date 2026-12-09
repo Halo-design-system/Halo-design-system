@@ -53,4 +53,7 @@ export const links = {
   figma: 'https://www.figma.com/community/file/1704622047377905631',
   // The Halo UI plugin on Figma Community, once Figma approves it: it places every Halo component in any Figma file
   figmaPlugin: 'https://www.figma.com/community/plugin/1704522925108468331',
+  // The Product Hunt page, linked from the badge on the home page
+  productHunt:
+    'https://www.producthunt.com/products/halo-design-system?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-halo-design-system',
 };

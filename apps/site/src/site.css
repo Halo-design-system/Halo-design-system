@@ -282,6 +282,15 @@ main {
   letter-spacing: -0.03em;
 }
 
+.hero-ph {
+  display: inline-flex;
+  border-radius: 10px;
+}
+
+.hero-ph img {
+  display: block;
+}
+
 .hero .lede {
   max-width: 640px;
 }

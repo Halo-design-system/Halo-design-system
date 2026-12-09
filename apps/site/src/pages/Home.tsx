@@ -36,7 +36,7 @@ import {
 import { ArrowRight, Code, FigmaLogo, Plugs } from '@phosphor-icons/react';
 import { brandVariables, contrast, parseHex } from '../../../../packages/cli/src/colour';
 import { CodeBlock } from '../CodeBlock';
-import { useRoute } from '../router';
+import { links, useRoute } from '../router';
 import { AiSection, AppsSection, ChartsSection, CommandSection, ComponentsSection, FaqSection, OpenSourceSection } from './HomeSections';
 
 /* ---------- The headline: the end of the sentence melts from one phrase into the next ---------- */
@@ -492,6 +492,14 @@ export function Home() {
   return (
     <>
       <section className="hero">
+        <a className="hero-ph" href={links.productHunt} target="_blank" rel="noopener noreferrer">
+          <img
+            alt="Halo Design System - Open-source design system for designers, devs and AI | Product Hunt"
+            width="250"
+            height="54"
+            src={`https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1346676&theme=${theme}`}
+          />
+        </a>
         <h1>
           React design system for <span className="sr-only">{endings.join(', ')}</span>
           <GooMorph words={endings} />
