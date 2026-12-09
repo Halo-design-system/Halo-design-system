@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Button, CompactButton, Drawer, NavItem, TopBar, Tooltip } from '@halo-ds/react';
-import { GithubLogo, Moon, Sun } from '@phosphor-icons/react';
+import { GithubLogo, Moon, Star, Sun } from '@phosphor-icons/react';
 import { Link, links, useRoute } from './router';
 
 export function Logo() {
@@ -102,7 +102,11 @@ export function Layout({ children }: { children: ReactNode }) {
         aria-label={stars ? `Star on GitHub, ${stars} stars` : 'Star on GitHub'}
         onClick={() => window.open(links.github, '_blank', 'noopener')}
       >
-        Star{stars ? <span className="star-count">{compact.format(stars)}</span> : null}
+        {/* The GitHub mark, then a star, then the count */}
+        <span className="star-count">
+          <Star weight="fill" aria-hidden="true" />
+          {stars !== null ? compact.format(stars) : null}
+        </span>
       </Button>
       <Tooltip content={theme === 'dark' ? 'Light mode' : 'Dark mode'}>
         <CompactButton variant="ghost" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>

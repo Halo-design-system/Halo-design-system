@@ -37,6 +37,7 @@ import { ArrowRight, Code, FigmaLogo, GithubLogo, Plugs } from '@phosphor-icons/
 import { brandVariables, contrast, parseHex } from '../../../../packages/cli/src/colour';
 import { CodeBlock } from '../CodeBlock';
 import { links, useRoute } from '../router';
+import { useLiquidGlass } from '../liquidGlass';
 import { AiSection, AppsSection, ChartsSection, CommandSection, ComponentsSection, FaqSection, OpenSourceSection } from './HomeSections';
 
 /* ---------- The headline: the end of the sentence melts from one phrase into the next ---------- */
@@ -180,8 +181,10 @@ function brandStyle(hex: string, theme: 'light' | 'dark'): CSSProperties {
 
 function BrandDock({ value, onChange }: { value: string; onChange: (hex: string) => void }) {
   const custom = !presets.some((p) => p.hex === value);
+  const dock = useRef<HTMLDivElement>(null);
+  useLiquidGlass(dock);
   return (
-    <div className="brand-dock">
+    <div className="brand-dock" ref={dock}>
       <span className="brand-dock-label">Try your brand colour</span>
       <div className="swatches" role="radiogroup" aria-label="Brand colour">
         {presets.map((p) => (

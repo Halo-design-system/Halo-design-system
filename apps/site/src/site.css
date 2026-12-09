@@ -531,6 +531,35 @@ main {
   backdrop-filter: blur(28px) saturate(180%);
 }
 
+/* Liquid glass, where the browser can bend the backdrop: a clear lens whose edges magnify
+   what's behind, a light rim from the top left and a fainter one opposite. No border, no shadow. */
+.brand-dock[data-liquid='on'] {
+  background: color-mix(in srgb, var(--halo-surface-primary) 22%, transparent);
+  backdrop-filter: var(--liquid-filter) blur(3px) saturate(170%) brightness(1.04);
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.75),
+    inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.35),
+    inset 0 0 14px rgb(255 255 255 / 0.18);
+}
+
+[data-theme='dark'] .brand-dock[data-liquid='on'] {
+  background: color-mix(in srgb, var(--halo-surface-primary) 35%, transparent);
+  backdrop-filter: var(--liquid-filter) blur(3px) saturate(160%) brightness(0.9);
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.35),
+    inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.12),
+    inset 0 0 14px rgb(255 255 255 / 0.06);
+}
+
+/* People who turn transparency off get a plain surface */
+@media (prefers-reduced-transparency: reduce) {
+  .brand-dock,
+  .brand-dock[data-liquid='on'] {
+    background: var(--halo-surface-minimal);
+    backdrop-filter: none;
+  }
+}
+
 .brand-dock-label {
   color: var(--halo-text-secondary);
   font-size: 14px;
@@ -2583,9 +2612,14 @@ a.changelog-by:hover {
 /* ---------- GitHub star button ---------- */
 
 .star-count {
-  margin-inline-start: 6px;
-  padding-inline-start: 6px;
-  border-inline-start: 1px solid var(--halo-border-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--halo-text-secondary);
   font-variant-numeric: tabular-nums;
+}
+
+.star-count svg {
+  width: 14px;
+  height: 14px;
 }
