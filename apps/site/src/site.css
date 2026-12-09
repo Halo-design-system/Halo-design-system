@@ -282,7 +282,7 @@ main {
   letter-spacing: -0.03em;
 }
 
-/* Small pills above the headline: the Product Hunt launch and the current version */
+/* Small pills above the headline, like the Product Hunt launch */
 .hero-pills {
   display: flex;
   flex-wrap: wrap;

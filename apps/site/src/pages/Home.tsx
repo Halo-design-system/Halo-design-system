@@ -36,7 +36,7 @@ import {
 import { ArrowRight, Code, FigmaLogo, GithubLogo, Plugs } from '@phosphor-icons/react';
 import { brandVariables, contrast, parseHex } from '../../../../packages/cli/src/colour';
 import { CodeBlock } from '../CodeBlock';
-import { Link, links, useRoute } from '../router';
+import { links, useRoute } from '../router';
 import { AiSection, AppsSection, ChartsSection, CommandSection, ComponentsSection, FaqSection, OpenSourceSection } from './HomeSections';
 
 /* ---------- The headline: the end of the sentence melts from one phrase into the next ---------- */
@@ -502,10 +502,6 @@ export function Home() {
             <span>Live on Product Hunt</span>
             <ArrowRight aria-hidden="true" />
           </a>
-          <Link className="hero-pill" to="/docs/changelog">
-            <span>Version 1.0</span>
-            <ArrowRight aria-hidden="true" />
-          </Link>
         </div>
         <h1>
           React design system for <span className="sr-only">{endings.join(', ')}</span>
