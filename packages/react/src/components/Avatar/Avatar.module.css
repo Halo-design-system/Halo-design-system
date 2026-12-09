@@ -131,6 +131,8 @@
   width: 100%;
   height: 100%;
   fill: var(--halo-state-information-primary);
+  /* The seal is information blue, not the brand, so its tick stays white whatever the app's brand label is */
+  --cut: var(--halo-color-neutrals-0);
 }
 
 /* The tick, plus and cross are cut out of the icon, so a circle behind them sets their colour. */

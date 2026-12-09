@@ -4,7 +4,9 @@
   /* Set per variant and provider below */
   --bg: transparent;
   --bg-hover: transparent;
-  --fg: var(--halo-text-on-brand);
+  /* The provider's colour sits behind the label, not the app's brand, so the label is fixed per provider
+     and never follows --halo-text-on-brand. Every filled provider but Apple is dark: white. */
+  --fg: var(--halo-color-neutrals-0);
   --logo: var(--fg);
   --outline: transparent;
 

@@ -10,6 +10,7 @@ Each entry starts with its type: `[New]`, `[Update]`, `[Bug fix]` or `[Deprecate
 
 - [Update] `halo-ds theme` sets the Premium button's gradient from your brand colour: the brand in the middle, its hue turned a little each way at the ends (`--halo-button-premium-start`, `-middle`, `-end`).
 - [Bug fix] `halo-ds theme` sets `--halo-text-on-brand` and `--halo-icon-on-brand`. Labels on brand fills stay white while white reads at 3:1 or more, and turn to a deep shade of the brand when it doesn't. Hover gets lighter instead of darker when the label is dark. The command and the theme file say which it chose and why.
+- [Bug fix] Filled Social buttons took their label colour from the app's `--halo-text-on-brand`, so a theme with dark brand labels made Google, X, GitHub, LinkedIn and Dropbox labels unreadable on their own colours. Each provider's label is now fixed to its own colour. The solid Error badge and the Verified avatar seal had the same mistake and keep white now too.
 - [Bug fix] The Theming guide's hand-written brand snippet listed 10 variables and missed outline badges, illustrations and brand contrast surfaces. It now shows exactly what `halo-ds theme` writes, light and dark, made by the same code.
 
 ## 1.0.0

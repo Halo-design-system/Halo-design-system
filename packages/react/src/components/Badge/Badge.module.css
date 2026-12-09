@@ -46,7 +46,7 @@
 .information { --soft-bg: var(--halo-state-information-secondary); --soft-fg: var(--halo-state-information-contrast); --strong: var(--halo-state-information-primary); --solid-fg: var(--halo-color-black-900); }
 .success { --soft-bg: var(--halo-state-success-secondary); --soft-fg: var(--halo-state-success-contrast); --strong: var(--halo-state-success-primary); --solid-fg: var(--halo-color-black-900); }
 .warning { --soft-bg: var(--halo-state-warning-secondary); --soft-fg: var(--halo-state-warning-contrast); --strong: var(--halo-state-warning-primary); --solid-fg: var(--halo-color-black-900); }
-.error { --soft-bg: var(--halo-state-error-secondary); --soft-fg: var(--halo-state-error-contrast); --strong: var(--halo-state-error-primary); --solid-bg: var(--halo-color-red-400); }
+.error { --soft-bg: var(--halo-state-error-secondary); --soft-fg: var(--halo-state-error-contrast); --strong: var(--halo-state-error-primary); --solid-bg: var(--halo-color-red-400); --solid-fg: var(--halo-color-neutrals-0); }
 
 /* ---------- Styles ---------- */
 
