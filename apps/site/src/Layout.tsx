@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Button, CompactButton, Drawer, NavItem, TopBar, Tooltip } from '@halo-ds/react';
 import { GithubLogo, Moon, Star, Sun } from '@phosphor-icons/react';
 import { Link, links, useRoute } from './router';
+import { useLiquidGlass } from './liquidGlass';
 
 export function Logo() {
   return (
@@ -82,6 +83,12 @@ export function Layout({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useTheme();
   const [menu, setMenu] = useState(false);
   const stars = useStars();
+  // The top bar turns to liquid glass on scroll; TopBar has no ref, so it's found once it renders
+  const bar = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    bar.current = document.querySelector<HTMLElement>('.site-bar');
+  }, []);
+  useLiquidGlass(bar, { depth: 14, bend: 18 });
   // Marks the page as scrolled, so the top bar can turn to glass
   useEffect(() => {
     const root = document.documentElement;
